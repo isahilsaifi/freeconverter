@@ -1,0 +1,101 @@
+<nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    
+    <!-- Logo / Site Title -->
+    <a href="{{ .Site.Home.RelPermalink }}" class="f3 fw2 hover-white white-90 dib no-underline">
+      {{ with .Site.Params.site_logo }}
+        <img src="{{ urls.RelURL . }}" class="w100 mw5-ns" alt="{{ $.Site.Title }}" />
+      {{ else }}
+        {{ .Site.Title }}
+      {{ end }}
+    </a>
+
+    <!-- Menu -->
+    <div class="flex-l items-center">
+      
+      {{ partials.Include "i18nlist.html" . }}
+
+      {{ if .Site.Menus.main }}
+        <ul class="{{ compare.Conditional (compare.Eq $.Site.Language.LanguageDirection "rtl") "pr0 ml3" "pl0 mr3" }}">
+
+          {{ range .Site.Menus.main }}
+
+            {{ if .HasChildren }}
+            <li class="list f5 f4-ns fw4 dib {{ compare.Conditional (compare.Eq $.Site.Language.LanguageDirection "rtl") "pl3" "pr3" }}">
+              
+              <span class="hover-white white-90 no-underline" style="cursor:pointer;">
+                {{ .Name }} ▼
+              </span>
+
+              <!-- Dropdown -->
+              <ul class="dropdown">
+                {{ range .Children }}
+                <li>
+                  <a href="{{ .URL }}" class="dropdown-link">
+                    {{ .Name }}
+                  </a>
+                </li>
+                {{ end }}
+              </ul>
+
+            </li>
+
+            {{ else }}
+            <li class="list f5 f4-ns fw4 dib {{ compare.Conditional (compare.Eq $.Site.Language.LanguageDirection "rtl") "pl3" "pr3" }}">
+              <a class="hover-white white-90 no-underline" href="{{ .URL }}">
+                {{ .Name }}
+              </a>
+            </li>
+            {{ end }}
+
+          {{ end }}
+
+        </ul>
+      {{ end }}
+
+      {{ partials.IncludeCached "social/follow.html" . }}
+
+    </div>
+  </div>
+
+  <!-- ✅ CSS FIX (IMPORTANT) -->
+  <style>
+    li {
+      position: relative;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      list-style: none;
+      min-width: 160px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    li:hover .dropdown {
+      display: block;
+    }
+
+    .dropdown li {
+      margin: 5px 0;
+    }
+
+    .dropdown-link {
+      color: black;
+      text-decoration: none;
+      display: block;
+      padding: 5px 8px;
+    }
+
+    .dropdown-link:hover {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+  </style>
+
+</nav>

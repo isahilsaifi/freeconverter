@@ -1,0 +1,40 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'My Tools Hub'
+theme = 'ananke'
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+
+  [[menu.main]]
+    name = "Tools"
+    identifier = "tools"
+    weight = 2
+
+  [[menu.main]]
+    name = "Text to Speech"
+    url = "/posts/text-to-speech-converter/"
+    parent = "tools"
+    weight = 1
+
+  [[menu.main]]
+    name = "Text Counter"
+    url = "/posts/text-counter-tool/"
+    parent = "tools"
+    weight = 2
+    
+    [[menu.main]]
+    name = "About us"
+    url = "/posts/about-us/"
+    weight = 3
+    
+        [[menu.main]]
+    name = "First post"
+    url = "/posts/my-first-post/"
+    weight = 4
